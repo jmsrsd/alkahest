@@ -1,20 +1,25 @@
 /** @type {import("prettier").Config} */
 export default {
+  printWidth: 80,
+  tabWidth: 2,
+  trailingComma: 'all',
+  singleQuote: true,
+  semi: true,
   importOrder: [
-    "^@core/(.*)$",
-    "<THIRD_PARTY_MODULES>",
-    "^@server/(.*)$",
-    "^@ui/(.*)$",
-    "^[./]",
+    '<THIRD_PARTY_MODULES>',
+    '^@core/(.*)$',
+    '^@server/(.*)$',
+    '^@ui/(.*)$',
+    '^[./]',
   ],
   importOrderSeparation: true,
   importOrderSortSpecifiers: true,
-  plugins: ["prettier-plugin-astro", "@trivago/prettier-plugin-sort-imports"],
+  plugins: ['prettier-plugin-astro', '@trivago/prettier-plugin-sort-imports'],
   overrides: [
     {
-      files: "*.astro",
+      files: '*.astro',
       options: {
-        parser: "astro",
+        parser: 'astro',
       },
     },
   ],
