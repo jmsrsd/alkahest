@@ -7,7 +7,6 @@ import Card from '@mui/material/Card';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
@@ -17,6 +16,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import dayjs from 'dayjs';
 import React from 'react';
 
 import illustrationNoJobOpeningAvailable from '../../assets/admin/illustration_no_job_opening_available.png';
@@ -30,36 +30,28 @@ function CreateNewJobDialog(props: {
   const { open, handleClose, handleSubmit } = props;
 
   const [profileInfoRequirements, setProfileInfoRequirements] = React.useState({
-    fullName: 'off',
-    photoProfile: 'off',
+    fullName: 'mandatory',
+    photoProfile: 'mandatory',
     gender: 'off',
     domicile: 'off',
-    email: 'off',
+    email: 'mandatory',
     phoneNumber: 'off',
     linkedinLink: 'off',
     dateOfBirth: 'off',
   });
 
-  const handleProfileInfoChange = (field: string, value: 'mandatory' | 'optional' | 'off') => {
-    setProfileInfoRequirements(prevState => ({
+  const handleProfileInfoChange = (
+    field: string,
+    value: 'mandatory' | 'optional' | 'off',
+  ) => {
+    setProfileInfoRequirements((prevState) => ({
       ...prevState,
       [field]: value,
     }));
   };
 
   return (
-    <Dialog
-      fullWidth
-      maxWidth="md"
-      open={open}
-      onClose={(event, reason) => {
-        if (reason === 'backdropClick') {
-          return;
-        }
-
-        handleClose();
-      }}
-    >
+    <Dialog fullWidth maxWidth="md" open={open} onClose={handleClose}>
       <div className="flex flex-row">
         <DialogTitle className="flex flex-1">Job Opening</DialogTitle>
         <IconButton
@@ -207,47 +199,91 @@ function CreateNewJobDialog(props: {
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Full name`}</Typography>
               <Button
-                variant={profileInfoRequirements.fullName === 'mandatory' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.fullName === 'mandatory'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('fullName', 'mandatory')}
               >{`Mandatory`}</Button>
               <Button
-                variant={profileInfoRequirements.fullName === 'optional' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.fullName === 'optional'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('fullName', 'optional')}
+                disabled
               >{`Optional`}</Button>
               <Button
-                variant={profileInfoRequirements.fullName === 'off' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.fullName === 'off'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('fullName', 'off')}
+                disabled
               >{`Off`}</Button>
             </div>
             <Divider className="pt-3" />
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Photo Profile`}</Typography>
               <Button
-                variant={profileInfoRequirements.photoProfile === 'mandatory' ? 'contained' : 'outlined'}
-                onClick={() => handleProfileInfoChange('photoProfile', 'mandatory')}
+                variant={
+                  profileInfoRequirements.photoProfile === 'mandatory'
+                    ? 'contained'
+                    : 'outlined'
+                }
+                onClick={() =>
+                  handleProfileInfoChange('photoProfile', 'mandatory')
+                }
               >{`Mandatory`}</Button>
               <Button
-                variant={profileInfoRequirements.photoProfile === 'optional' ? 'contained' : 'outlined'}
-                onClick={() => handleProfileInfoChange('photoProfile', 'optional')}
+                variant={
+                  profileInfoRequirements.photoProfile === 'optional'
+                    ? 'contained'
+                    : 'outlined'
+                }
+                onClick={() =>
+                  handleProfileInfoChange('photoProfile', 'optional')
+                }
+                disabled
               >{`Optional`}</Button>
               <Button
-                variant={profileInfoRequirements.photoProfile === 'off' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.photoProfile === 'off'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('photoProfile', 'off')}
+                disabled
               >{`Off`}</Button>
             </div>
             <Divider className="pt-3" />
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Gender`}</Typography>
               <Button
-                variant={profileInfoRequirements.gender === 'mandatory' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.gender === 'mandatory'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('gender', 'mandatory')}
               >{`Mandatory`}</Button>
               <Button
-                variant={profileInfoRequirements.gender === 'optional' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.gender === 'optional'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('gender', 'optional')}
               >{`Optional`}</Button>
               <Button
-                variant={profileInfoRequirements.gender === 'off' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.gender === 'off'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('gender', 'off')}
               >{`Off`}</Button>
             </div>
@@ -255,15 +291,27 @@ function CreateNewJobDialog(props: {
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Domicile`}</Typography>
               <Button
-                variant={profileInfoRequirements.domicile === 'mandatory' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.domicile === 'mandatory'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('domicile', 'mandatory')}
               >{`Mandatory`}</Button>
               <Button
-                variant={profileInfoRequirements.domicile === 'optional' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.domicile === 'optional'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('domicile', 'optional')}
               >{`Optional`}</Button>
               <Button
-                variant={profileInfoRequirements.domicile === 'off' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.domicile === 'off'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('domicile', 'off')}
               >{`Off`}</Button>
             </div>
@@ -271,31 +319,61 @@ function CreateNewJobDialog(props: {
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Email`}</Typography>
               <Button
-                variant={profileInfoRequirements.email === 'mandatory' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.email === 'mandatory'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('email', 'mandatory')}
               >{`Mandatory`}</Button>
               <Button
-                variant={profileInfoRequirements.email === 'optional' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.email === 'optional'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('email', 'optional')}
+                disabled
               >{`Optional`}</Button>
               <Button
-                variant={profileInfoRequirements.email === 'off' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.email === 'off'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('email', 'off')}
+                disabled
               >{`Off`}</Button>
             </div>
             <Divider className="pt-3" />
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Phone Number`}</Typography>
               <Button
-                variant={profileInfoRequirements.phoneNumber === 'mandatory' ? 'contained' : 'outlined'}
-                onClick={() => handleProfileInfoChange('phoneNumber', 'mandatory')}
+                variant={
+                  profileInfoRequirements.phoneNumber === 'mandatory'
+                    ? 'contained'
+                    : 'outlined'
+                }
+                onClick={() =>
+                  handleProfileInfoChange('phoneNumber', 'mandatory')
+                }
               >{`Mandatory`}</Button>
               <Button
-                variant={profileInfoRequirements.phoneNumber === 'optional' ? 'contained' : 'outlined'}
-                onClick={() => handleProfileInfoChange('phoneNumber', 'optional')}
+                variant={
+                  profileInfoRequirements.phoneNumber === 'optional'
+                    ? 'contained'
+                    : 'outlined'
+                }
+                onClick={() =>
+                  handleProfileInfoChange('phoneNumber', 'optional')
+                }
               >{`Optional`}</Button>
               <Button
-                variant={profileInfoRequirements.phoneNumber === 'off' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.phoneNumber === 'off'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('phoneNumber', 'off')}
               >{`Off`}</Button>
             </div>
@@ -303,15 +381,31 @@ function CreateNewJobDialog(props: {
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Linkedin link`}</Typography>
               <Button
-                variant={profileInfoRequirements.linkedinLink === 'mandatory' ? 'contained' : 'outlined'}
-                onClick={() => handleProfileInfoChange('linkedinLink', 'mandatory')}
+                variant={
+                  profileInfoRequirements.linkedinLink === 'mandatory'
+                    ? 'contained'
+                    : 'outlined'
+                }
+                onClick={() =>
+                  handleProfileInfoChange('linkedinLink', 'mandatory')
+                }
               >{`Mandatory`}</Button>
               <Button
-                variant={profileInfoRequirements.linkedinLink === 'optional' ? 'contained' : 'outlined'}
-                onClick={() => handleProfileInfoChange('linkedinLink', 'optional')}
+                variant={
+                  profileInfoRequirements.linkedinLink === 'optional'
+                    ? 'contained'
+                    : 'outlined'
+                }
+                onClick={() =>
+                  handleProfileInfoChange('linkedinLink', 'optional')
+                }
               >{`Optional`}</Button>
               <Button
-                variant={profileInfoRequirements.linkedinLink === 'off' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.linkedinLink === 'off'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('linkedinLink', 'off')}
               >{`Off`}</Button>
             </div>
@@ -319,15 +413,31 @@ function CreateNewJobDialog(props: {
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Date of birth`}</Typography>
               <Button
-                variant={profileInfoRequirements.dateOfBirth === 'mandatory' ? 'contained' : 'outlined'}
-                onClick={() => handleProfileInfoChange('dateOfBirth', 'mandatory')}
+                variant={
+                  profileInfoRequirements.dateOfBirth === 'mandatory'
+                    ? 'contained'
+                    : 'outlined'
+                }
+                onClick={() =>
+                  handleProfileInfoChange('dateOfBirth', 'mandatory')
+                }
               >{`Mandatory`}</Button>
               <Button
-                variant={profileInfoRequirements.dateOfBirth === 'optional' ? 'contained' : 'outlined'}
-                onClick={() => handleProfileInfoChange('dateOfBirth', 'optional')}
+                variant={
+                  profileInfoRequirements.dateOfBirth === 'optional'
+                    ? 'contained'
+                    : 'outlined'
+                }
+                onClick={() =>
+                  handleProfileInfoChange('dateOfBirth', 'optional')
+                }
               >{`Optional`}</Button>
               <Button
-                variant={profileInfoRequirements.dateOfBirth === 'off' ? 'contained' : 'outlined'}
+                variant={
+                  profileInfoRequirements.dateOfBirth === 'off'
+                    ? 'contained'
+                    : 'outlined'
+                }
                 onClick={() => handleProfileInfoChange('dateOfBirth', 'off')}
               >{`Off`}</Button>
             </div>
@@ -363,6 +473,24 @@ export default function AdminPage() {
     handleDialogClose();
   };
 
+  const [jobDetails, setJobDetails] = React.useState(function () {
+    return [
+      {
+        active: true,
+        name: 'Front End Developer',
+        started: dayjs('2025-10-01').valueOf(),
+        minimumSalary: 7000000,
+        maximumSalary: 8000000,
+      },
+    ] satisfies {
+      active: boolean;
+      started: number;
+      name: string;
+      minimumSalary: number;
+      maximumSalary: number;
+    }[];
+  });
+
   return (
     <Layout prefersDark={false}>
       <Box className="flex flex-col">
@@ -375,44 +503,78 @@ export default function AdminPage() {
           </Box>
         </Box>
         <Divider />
-        <Box className="p-6 flex flex-row gap-6 h-[calc(100vh-88px)]">
-          <Box className="flex flex-1 flex-col items-center gap-6">
-            <TextField
-              fullWidth
-              size="small"
-              placeholder="Search by job details"
-              slotProps={{
-                input: {
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <SearchIcon />
-                    </InputAdornment>
-                  ),
-                },
-              }}
-            ></TextField>
-            <Box className="gap-6 flex flex-col h-full items-center justify-center">
-              <img
-                src={illustrationNoJobOpeningAvailable.src}
-                className="w-[309px]"
-              />
-              <Typography>{`No job openings avaiable`}</Typography>
-              <Typography>{`Create a job opening now and start the candidate process`}</Typography>
-              <Button
-                variant="contained"
-                onClick={handleDialogClickOpen}
-              >{`Create a new job`}</Button>
+        <Box className="flex flex-col h-[calc(100vh-88px)] relative overflow-y-scroll w-full">
+          <Box className="p-6 pt-0 flex flex-row gap-6 absolute w-full">
+            <Box className="flex flex-1 flex-col items-center gap-6">
+              <Box className="sticky top-0 pt-6 bg-white w-full">
+                <TextField
+                  fullWidth
+                  size="small"
+                  placeholder="Search by job details"
+                  slotProps={{
+                    input: {
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <SearchIcon />
+                        </InputAdornment>
+                      ),
+                    },
+                  }}
+                ></TextField>
+              </Box>
+              {jobDetails.length < 1 ? (
+                <Box className="pt-12 pb-24 gap-6 flex flex-col h-full items-center justify-center">
+                  <img
+                    src={illustrationNoJobOpeningAvailable.src}
+                    className="w-[309px]"
+                  />
+                  <Typography>{`No job openings avaiable`}</Typography>
+                  <Typography>{`Create a job opening now and start the candidate process`}</Typography>
+                  <Button
+                    variant="contained"
+                    onClick={handleDialogClickOpen}
+                  >{`Create a new job`}</Button>
+                </Box>
+              ) : (
+                jobDetails.map((e, i) => {
+                  return (
+                    <Card
+                      key={i}
+                      className="w-full p-6 flex flex-col items-start"
+                    >
+                      <div className="flex flex-row gap-3">
+                        <Card variant="outlined">
+                          {e.active ? `Active` : `Inactive`}
+                        </Card>
+                        <Card variant="outlined">
+                          {`started on ${dayjs(e.started).format('D MMM YYYY')}`}
+                        </Card>
+                      </div>
+                      <div className="flex flex-row w-full">
+                        <div className="flex flex-col flex-1">
+                          <Typography>{e.name}</Typography>
+                          <Typography>{`Rp${e.minimumSalary} - Rp${e.maximumSalary}`}</Typography>
+                        </div>
+                        <Button
+                          variant="outlined"
+                          className="flex flex-none"
+                        >{`Manage Job`}</Button>
+                      </div>
+                    </Card>
+                  );
+                })
+              )}
             </Box>
-          </Box>
-          <Box className="w-[300px] bg-blue-200 h-fit flex flex-col items-start p-6 rounded-lg gap-1">
-            <Typography variant="body1">{`Recruit the best candidates`}</Typography>
-            <Typography variant="caption">{`Create jobs, invite, and hire with ease`}</Typography>
-            <Box className="pt-5 w-full">
-              <Button
-                variant="contained"
-                fullWidth
-                onClick={handleDialogClickOpen}
-              >{`Create a new job`}</Button>
+            <Box className="w-[300px] bg-blue-200 h-fit flex flex-col items-start p-6 rounded-lg gap-1 sticky top-6">
+              <Typography variant="body1">{`Recruit the best candidates`}</Typography>
+              <Typography variant="caption">{`Create jobs, invite, and hire with ease`}</Typography>
+              <Box className="pt-5 w-full">
+                <Button
+                  variant="contained"
+                  fullWidth
+                  onClick={handleDialogClickOpen}
+                >{`Create a new job`}</Button>
+              </Box>
             </Box>
           </Box>
         </Box>
