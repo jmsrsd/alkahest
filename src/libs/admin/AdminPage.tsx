@@ -29,6 +29,24 @@ function CreateNewJobDialog(props: {
 }) {
   const { open, handleClose, handleSubmit } = props;
 
+  const [profileInfoRequirements, setProfileInfoRequirements] = React.useState({
+    fullName: 'off',
+    photoProfile: 'off',
+    gender: 'off',
+    domicile: 'off',
+    email: 'off',
+    phoneNumber: 'off',
+    linkedinLink: 'off',
+    dateOfBirth: 'off',
+  });
+
+  const handleProfileInfoChange = (field: string, value: 'mandatory' | 'optional' | 'off') => {
+    setProfileInfoRequirements(prevState => ({
+      ...prevState,
+      [field]: value,
+    }));
+  };
+
   return (
     <Dialog
       fullWidth
@@ -180,62 +198,138 @@ function CreateNewJobDialog(props: {
               />
             </div>
           </div>
-          <Card variant="outlined" className="w-full flex flex-col p-6">
+          <Card
+            id="job_card_profile_minimum_information_required"
+            variant="outlined"
+            className="w-full flex flex-col p-6"
+          >
             <Typography className="pb-3">{`Minimum Profile Information Required`}</Typography>
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Full name`}</Typography>
-              <Button variant="outlined">{`Mandatory`}</Button>
-              <Button variant="outlined">{`Optional`}</Button>
-              <Button variant="outlined">{`Off`}</Button>
+              <Button
+                variant={profileInfoRequirements.fullName === 'mandatory' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('fullName', 'mandatory')}
+              >{`Mandatory`}</Button>
+              <Button
+                variant={profileInfoRequirements.fullName === 'optional' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('fullName', 'optional')}
+              >{`Optional`}</Button>
+              <Button
+                variant={profileInfoRequirements.fullName === 'off' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('fullName', 'off')}
+              >{`Off`}</Button>
             </div>
             <Divider className="pt-3" />
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Photo Profile`}</Typography>
-              <Button variant="outlined">{`Mandatory`}</Button>
-              <Button variant="outlined">{`Optional`}</Button>
-              <Button variant="outlined">{`Off`}</Button>
+              <Button
+                variant={profileInfoRequirements.photoProfile === 'mandatory' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('photoProfile', 'mandatory')}
+              >{`Mandatory`}</Button>
+              <Button
+                variant={profileInfoRequirements.photoProfile === 'optional' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('photoProfile', 'optional')}
+              >{`Optional`}</Button>
+              <Button
+                variant={profileInfoRequirements.photoProfile === 'off' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('photoProfile', 'off')}
+              >{`Off`}</Button>
             </div>
             <Divider className="pt-3" />
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Gender`}</Typography>
-              <Button variant="outlined">{`Mandatory`}</Button>
-              <Button variant="outlined">{`Optional`}</Button>
-              <Button variant="outlined">{`Off`}</Button>
+              <Button
+                variant={profileInfoRequirements.gender === 'mandatory' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('gender', 'mandatory')}
+              >{`Mandatory`}</Button>
+              <Button
+                variant={profileInfoRequirements.gender === 'optional' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('gender', 'optional')}
+              >{`Optional`}</Button>
+              <Button
+                variant={profileInfoRequirements.gender === 'off' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('gender', 'off')}
+              >{`Off`}</Button>
             </div>
             <Divider className="pt-3" />
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Domicile`}</Typography>
-              <Button variant="outlined">{`Mandatory`}</Button>
-              <Button variant="outlined">{`Optional`}</Button>
-              <Button variant="outlined">{`Off`}</Button>
+              <Button
+                variant={profileInfoRequirements.domicile === 'mandatory' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('domicile', 'mandatory')}
+              >{`Mandatory`}</Button>
+              <Button
+                variant={profileInfoRequirements.domicile === 'optional' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('domicile', 'optional')}
+              >{`Optional`}</Button>
+              <Button
+                variant={profileInfoRequirements.domicile === 'off' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('domicile', 'off')}
+              >{`Off`}</Button>
             </div>
             <Divider className="pt-3" />
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Email`}</Typography>
-              <Button variant="outlined">{`Mandatory`}</Button>
-              <Button variant="outlined">{`Optional`}</Button>
-              <Button variant="outlined">{`Off`}</Button>
+              <Button
+                variant={profileInfoRequirements.email === 'mandatory' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('email', 'mandatory')}
+              >{`Mandatory`}</Button>
+              <Button
+                variant={profileInfoRequirements.email === 'optional' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('email', 'optional')}
+              >{`Optional`}</Button>
+              <Button
+                variant={profileInfoRequirements.email === 'off' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('email', 'off')}
+              >{`Off`}</Button>
             </div>
             <Divider className="pt-3" />
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Phone Number`}</Typography>
-              <Button variant="outlined">{`Mandatory`}</Button>
-              <Button variant="outlined">{`Optional`}</Button>
-              <Button variant="outlined">{`Off`}</Button>
+              <Button
+                variant={profileInfoRequirements.phoneNumber === 'mandatory' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('phoneNumber', 'mandatory')}
+              >{`Mandatory`}</Button>
+              <Button
+                variant={profileInfoRequirements.phoneNumber === 'optional' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('phoneNumber', 'optional')}
+              >{`Optional`}</Button>
+              <Button
+                variant={profileInfoRequirements.phoneNumber === 'off' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('phoneNumber', 'off')}
+              >{`Off`}</Button>
             </div>
             <Divider className="pt-3" />
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Linkedin link`}</Typography>
-              <Button variant="outlined">{`Mandatory`}</Button>
-              <Button variant="outlined">{`Optional`}</Button>
-              <Button variant="outlined">{`Off`}</Button>
+              <Button
+                variant={profileInfoRequirements.linkedinLink === 'mandatory' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('linkedinLink', 'mandatory')}
+              >{`Mandatory`}</Button>
+              <Button
+                variant={profileInfoRequirements.linkedinLink === 'optional' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('linkedinLink', 'optional')}
+              >{`Optional`}</Button>
+              <Button
+                variant={profileInfoRequirements.linkedinLink === 'off' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('linkedinLink', 'off')}
+              >{`Off`}</Button>
             </div>
             <Divider className="pt-3" />
             <div className="flex flex-row items-center gap-3 px-6 pt-3">
               <Typography className="flex flex-1">{`Date of birth`}</Typography>
-              <Button variant="outlined">{`Mandatory`}</Button>
-              <Button variant="outlined">{`Optional`}</Button>
-              <Button variant="outlined">{`Off`}</Button>
+              <Button
+                variant={profileInfoRequirements.dateOfBirth === 'mandatory' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('dateOfBirth', 'mandatory')}
+              >{`Mandatory`}</Button>
+              <Button
+                variant={profileInfoRequirements.dateOfBirth === 'optional' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('dateOfBirth', 'optional')}
+              >{`Optional`}</Button>
+              <Button
+                variant={profileInfoRequirements.dateOfBirth === 'off' ? 'contained' : 'outlined'}
+                onClick={() => handleProfileInfoChange('dateOfBirth', 'off')}
+              >{`Off`}</Button>
             </div>
           </Card>
         </form>
