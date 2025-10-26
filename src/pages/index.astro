@@ -1,8 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Page from '../libs/resume/ResumeApplyJobPage';
+import Page from '../libs/fingerpose/FingerposePage';
 ---
 
 <Layout>
+
+  <script
+    is:inline
+    src="https://unpkg.com/@tensorflow/tfjs-core@4.22.0/dist/tf-core.js"
+  ></script>
+  <script
+    is:inline
+    src="https://unpkg.com/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.js"
+  ></script>
+  <script
+    is:inline
+    src="https://unpkg.com/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.js"
+  ></script>
+  <script
+    is:inline
+    src="https://unpkg.com/@tensorflow-models/handpose@0.0.7/dist/handpose.js"
+  ></script>
+
   <Page client:only="react" />
 </Layout>

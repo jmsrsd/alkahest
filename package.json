@@ -9,6 +9,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@tensorflow-models/handpose": "0.0.7",
+    "@tensorflow/tfjs": "4.20.0",
+    "@tensorflow/tfjs-backend-webgl": "4.20.0",
+    "fingerpose": "0.1.0",
     "@astrojs/react": "^4.3.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -26,16 +30,19 @@
     "astro": "^5.10.1",
     "dayjs": "^1.11.13",
     "lorem-ipsum": "^2.0.8",
+    "node-fetch": "^3.3.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-phone-input-2": "^2.15.1",
     "react-redux": "^9.2.0",
     "react-virtuoso": "^4.13.0",
+    "react-webcam": "^6.0.0",
     "react-window": "^1.8.11",
     "tailwindcss": "^4.1.11"
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^5.2.2",
+    "@types/fingerpose": "^0.1.1",
     "@types/react-window": "^1.8.8",
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^0.14.1"
