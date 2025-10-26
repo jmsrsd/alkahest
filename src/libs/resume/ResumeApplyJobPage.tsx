@@ -171,9 +171,19 @@ export default function ResumeApplyJobPage() {
               </div>
               <InputLabel
                 className="pb-3 pt-6"
-                htmlFor="job_phone"
-              >{`Phone number*`}</InputLabel>
-              <PhoneInput enableSearch searchPlaceholder="Search" />
+                htmlFor="job_name"
+              >{`Full name*`}</InputLabel>
+              <TextField
+                placeholder="Enter your full name"
+                autoFocus
+                required
+                id="job_name"
+                name="job_name"
+                type="text"
+                fullWidth
+                variant="outlined"
+              />
+
               <InputLabel
                 className="pb-3 pt-6"
                 htmlFor="job_dob"
@@ -226,32 +236,47 @@ export default function ResumeApplyJobPage() {
               </Select>
               <InputLabel
                 className="pb-3 pt-6"
-                htmlFor="job_description"
-              >{`Job Description*`}</InputLabel>
-              <TextField
-                placeholder="Ex."
-                required
-                id="job_description"
-                name="job_description"
-                type="text"
-                fullWidth
-                multiline
-                minRows={3}
-                variant="outlined"
+                htmlFor="job_phone"
+              >{`Phone number*`}</InputLabel>
+              <PhoneInput
+                enableSearch
+                searchPlaceholder="Search"
+                inputClass="w-full min-w-full min-h-full min-h-full h-full max-h-full"
+                containerClass="h-14"
+                buttonClass="aspect-square"
               />
-              <InputLabel
-                className="pb-3 pt-6"
-                htmlFor="job_candidate_number"
-              >{`Number of Candidate Needed*`}</InputLabel>
-              <TextField
-                placeholder="Ex. 2"
-                required
-                id="job_candidate_number"
-                name="job_candidate_number"
-                type="number"
-                fullWidth
-                variant="outlined"
-              />
+              <style>
+                {`
+.react-tel-input > .flag-dropdown > .country-list > .search  {
+  width: calc(100%-2rem);
+  display: flex;
+  flex-direction: row;
+  padding-right: calc(var(--spacing) * 3);
+  height: 42px;
+  align-items: center;
+  border-radius: var(--radius-lg);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  margin: calc(var(--spacing) * 3);
+}
+
+.react-tel-input > .flag-dropdown > .country-list > .search > span {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: row;
+}
+
+.react-tel-input > .flag-dropdown > .country-list > .search > input {
+  width: 100%;
+  height: 100%;
+  --tw-border-style: none;
+  border-style: none;
+  padding: calc(var(--spacing) * 0);
+}
+                `}
+              </style>
+
               <InputLabel
                 className="pb-3 pt-6"
                 htmlFor="job_email"
