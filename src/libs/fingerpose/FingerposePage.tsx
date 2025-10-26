@@ -37,7 +37,7 @@ import thumbs_up from './img/thumbs_up.png';
 import victory from './img/victory.png';
 import { drawHand } from './utils.js';
 
-export default function FingerposePage(props: { tfModule: any }) {
+export default function FingerposePage() {
   const webcamRef = React.useRef<Webcam>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
@@ -136,7 +136,7 @@ export default function FingerposePage(props: { tfModule: any }) {
         setInterval(() => {
           // console.log(`[ ${+Date.now()} ] Detecting hand pose`)
           detect(net, fp); // Pass the dynamically imported fp module to detect
-        }, 100);
+        }, 200);
       } catch (error) {
         console.error('Error loading ML modules:', error);
         // You might want to display a user-friendly error message here
