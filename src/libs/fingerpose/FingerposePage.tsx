@@ -1,24 +1,26 @@
 // import * as handpose from '@tensorflow-models/handpose';
 // import tfModule from '@tensorflow/tfjs';
+import Typography from '@mui/material/Typography';
 import * as fp from 'fingerpose';
 import React from 'react';
 import Webcam from 'react-webcam';
 
 import Layout from '../common/Layout';
-// import CallMeGesture from './gestures/CallMe';
-// import LoveYouGesture from './gestures/LoveYou';
-// import MiddleFingerGesture from './gestures/MiddleFinger';
-// import OKSignGesture from './gestures/OKSign';
-// import PinchedFingerGesture from './gestures/PinchedFinger';
-// import PinchedHandGesture from './gestures/PinchedHand';
-// import PointDownGesture from './gestures/PointDown';
-// import PointLeftGesture from './gestures/PointLeft';
-// import PointRightGesture from './gestures/PointRight';
-// import PointUpGesture from './gestures/PointUp';
-// import RaisedFistGesture from './gestures/RaisedFist';
-// import RaisedHandGesture from './gestures/RaisedHand';
-// import RockOnGesture from './gestures/RockOn';
-// import ThumbsDownGesture from './gestures/ThumbsDown';
+import CallMeGesture from './gestures/CallMe';
+import LoveYouGesture from './gestures/LoveYou';
+import MiddleFingerGesture from './gestures/MiddleFinger';
+import OKSignGesture from './gestures/OKSign';
+import OneFingerGesture from './gestures/OneFinger';
+import PinchedFingerGesture from './gestures/PinchedFinger';
+import PinchedHandGesture from './gestures/PinchedHand';
+import PointDownGesture from './gestures/PointDown';
+import PointLeftGesture from './gestures/PointLeft';
+import PointRightGesture from './gestures/PointRight';
+import RaisedFistGesture from './gestures/RaisedFist';
+import RaisedHandGesture from './gestures/RaisedHand';
+import RockOnGesture from './gestures/RockOn';
+import ThreeFingerGesture from './gestures/ThreeFinger';
+import ThumbsDownGesture from './gestures/ThumbsDown';
 import call_me from './img/call_me.png';
 import love_you from './img/love_you.png';
 import middle_finger from './img/middle_finger.png';
@@ -61,9 +63,11 @@ export default function FingerposePage() {
     point_left: point_left,
     point_right: point_right,
     raised_fist: raised_fist,
+    one_finger: point_up,
+    three_finger: rock_on,
   };
 
-  const detect = async (net: any, fp: any) => {
+  async function detect(net: any, fp: any) {
     if (
       typeof webcamRef.current !== 'undefined' &&
       webcamRef.current != null &&
@@ -78,7 +82,6 @@ export default function FingerposePage() {
       webcamRef.current.video.height = videoHeight;
       // set canvas width and height
       //
-
       if (!!canvasRef.current) {
         canvasRef.current.width = videoWidth;
         canvasRef.current.height = videoHeight;
@@ -91,7 +94,8 @@ export default function FingerposePage() {
         // Use dynamically loaded fp
         const GE = new fp.GestureEstimator([
           fp.Gestures.VictoryGesture,
-          fp.Gestures.ThumbsUpGesture,
+          OneFingerGesture,
+          ThreeFingerGesture,
         ]);
 
         const gesture = GE.estimate(hand[0].landmarks, 8);
@@ -114,10 +118,12 @@ export default function FingerposePage() {
 
       drawHand(hand, ctx);
     }
-  };
+  }
 
   React.useEffect(() => {
-    const runHandpose = async () => {
+    let interval: NodeJS.Timeout | undefined;
+
+    async function runHandpose() {
       try {
         // ⭐️ DYNAMIC IMPORTS: This tells the bundler to load these large modules
         // in a separate chunk and only when this function is called (on client mount).
@@ -130,10 +136,11 @@ export default function FingerposePage() {
         await tf.ready();
         const net = await handpose.load();
         setIsReady(true); // Signal that the model is loaded and ready
-        // loop and detect hand
-        console.log(`[ ${+Date.now()} ]Successfully load ML modules`);
 
-        setInterval(() => {
+        // loop and detect hand
+        console.log(`[ ${+Date.now()} ] Successfully load ML modules`);
+
+        interval = setInterval(() => {
           // console.log(`[ ${+Date.now()} ] Detecting hand pose`)
           detect(net, fp); // Pass the dynamically imported fp module to detect
         }, 200);
@@ -142,7 +149,14 @@ export default function FingerposePage() {
         // You might want to display a user-friendly error message here
         //
       }
-    };
+
+      return function () {
+        clearInterval(interval);
+
+        console.log(`[ ${+Date.now()} ] Fingerpose detection ended`);
+      };
+    }
+
     runHandpose();
   }, []);
 
@@ -162,6 +176,12 @@ export default function FingerposePage() {
           height: 480,
         }}
       />
+      {isReady ? undefined : (
+        <div className="absolute mx-auto left-0 right-0 z-10 w-[640px] h-[480px] text-center flex flex-col items-center justify-center bg-[#000000BB]">
+          <Typography className="text-white">{`Loading...`}</Typography>
+        </div>
+      )}
+
       <canvas
         ref={canvasRef}
         style={{
