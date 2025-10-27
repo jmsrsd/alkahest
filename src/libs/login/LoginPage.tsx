@@ -38,7 +38,12 @@ export default function LoginPage() {
               variant="outlined"
             />
           </div>
-          <Button variant="contained">
+          <Button
+            variant="contained"
+            onClick={function () {
+              window.location.href = '/register';
+            }}
+          >
             <Typography>{`Kirim link`}</Typography>
           </Button>
           <div className="w-full flex flex-row gap-6 items-center">
