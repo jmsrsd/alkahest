@@ -1,7 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+
 @layer theme, base, mui, components, utilities;
 @import 'tailwindcss';
 
 @theme inline {
+  /* Custom Fonts */
+  --font-nunito: 'Nunito Sans', sans-serif;
+
   /* Material UI typography */
   --font-h1: var(--mui-font-h1);
   --font-h2: var(--mui-font-h2);
