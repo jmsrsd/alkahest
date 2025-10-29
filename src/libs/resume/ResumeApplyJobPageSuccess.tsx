@@ -14,7 +14,7 @@ export default function ResumeApplyJobPageSuccess() {
             className="w-[256px]"
           />
           <Typography>{`🎉 Your application was sent!`}</Typography>
-          <Typography>{`Congratulations! You've taken the first step towards a rewarding career at Rakamin.`}</Typography>
+          <Typography>{`Congratulations! You've taken the first step towards a rewarding career at Alkahest.`}</Typography>
           <Typography>{`We look forward to learning more about you during the application process.`}</Typography>
         </Box>
       </div>

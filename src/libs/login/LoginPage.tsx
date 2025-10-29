@@ -50,7 +50,7 @@ function Body() {
         className="flex flex-col p-10 gap-4 bg-white"
       >
         <div className="flex flex-col w-full gap-2">
-          <Typography className="font-nunito text-xl font-bold text-[#1D1F20] leading-[30px]">{`Masuk ke Rakamin`}</Typography>
+          <Typography className="font-nunito text-xl font-bold text-[#1D1F20] leading-[30px]">{`Masuk ke Alkahest`}</Typography>
           <span>
             <Typography className="leading-6 font-nunito text-sm font-normal inline text-[#1D1F20]">{`Belum punya akun? `}</Typography>
             <a href="/register">
@@ -64,7 +64,7 @@ function Body() {
             className="h-6 flex flex-row items-center justify-center"
           >
             <span className="text-[#E11428]">
-              <Typography className="leading-5 font-nunito text-xs font-normal inline">{`Email ini belum terdaftar sebagai akun di Rakamin Academy. `}</Typography>
+              <Typography className="leading-5 font-nunito text-xs font-normal inline">{`Email ini belum terdaftar sebagai akun di Alkahest Academy. `}</Typography>
               <a href="/register">
                 <Typography className="leading-5 font-nunito text-xs font-bold inline">{`Daftar`}</Typography>
               </a>

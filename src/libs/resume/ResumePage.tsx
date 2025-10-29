@@ -85,7 +85,7 @@ export default function ResumePage() {
                             ></Card>
                             <div className="flex flex-col">
                               <Typography>{`UX Designer`}</Typography>
-                              <Typography>{`Rakamin`}</Typography>
+                              <Typography>{`Alkahest`}</Typography>
                             </div>
                           </div>
                           <Typography>{`Jakarta Selatan`}</Typography>
@@ -111,7 +111,7 @@ export default function ResumePage() {
                       <Typography>{`Full-Time`}</Typography>
                     </div>
                     <Typography>{`UX Designer`}</Typography>
-                    <Typography>{`Rakamin`}</Typography>
+                    <Typography>{`Alkahest`}</Typography>
                   </div>
                   <Button
                     variant="contained"

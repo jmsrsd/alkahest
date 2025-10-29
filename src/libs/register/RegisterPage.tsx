@@ -20,7 +20,7 @@ export default function RegisterPage() {
           className="flex flex-col p-12 gap-6"
         >
           <div className="flex flex-col w-full">
-            <Typography>{`Bergabung dengan Rakamin`}</Typography>
+            <Typography>{`Bergabung dengan Alkahest`}</Typography>
             <Typography>{`Sudah punya akun? Masuk`}</Typography>
           </div>
           <div className="flex flex-col w-full">
