@@ -1,23 +1,43 @@
 import GoogleIcon from '@mui/icons-material/Google';
 import KeyIcon from '@mui/icons-material/Key';
+import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import Divider from '@mui/material/Divider';
 import InputLabel from '@mui/material/InputLabel';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { useDispatch, useSelector } from 'react-redux';
 
-import { type RootState, useAppDispatch } from '../app/store';
+import { type RootState, useAppDispatch, useAppSelector } from '../app/store';
 import Layout from '../common/Layout';
-import { type LoginState, sendEmail } from './loginSlice';
+import { type LoginState, parseEmail, sendEmail, setEmail } from './loginSlice';
+
+function EmailFieldErrorIndicator(props: {
+  email: string;
+  emailValid: boolean;
+}) {
+  const { email, emailValid } = props;
+
+  if (emailValid) {
+    return <></>;
+  }
+
+  return (
+    <div className="w-full h-5 flex flex-row items-end jutify-start text-[#E11428] gap-1">
+      <WarningAmberRoundedIcon className="pt-0.5 w-3 aspect-square" />
+      <Typography className="font-normal text-xs leading-5">
+        {email !== ``
+          ? `Alamat email tidak valid`
+          : `Alamat email tidak boleh kosong`}
+      </Typography>
+    </div>
+  );
+}
 
 function Body() {
-  const { emailUnregistered, loading }: LoginState = useSelector(function (
-    state: RootState,
-  ) {
-    return state.login;
-  });
+  const { emailUnregistered, loading, email, emailValid }: LoginState =
+    useAppSelector(function (state: RootState) {
+      return state.login;
+    });
 
   const dispatch = useAppDispatch();
 
@@ -54,30 +74,33 @@ function Body() {
         <div className="flex flex-col w-full gap-2">
           <InputLabel
             className="text-xs leading-5 font-nunito"
-            htmlFor="email"
+            htmlFor="login_email"
           >{`Alamat email`}</InputLabel>
-          <TextField
+          <input
             disabled={loading.status}
             autoFocus
             required
             id="login_email"
             name="login_email"
             type="email"
-            fullWidth
-            variant="outlined"
-            className="font-nunito text-xs h-10 p-0 font-normal leading-6 border-[#e0e0e0]"
-            slotProps={{
-              htmlInput: {
-                className: 'px-4 py-2 m-0',
-              },
+            className="px-4 py-2 m-0 w-full font-nunito text-xs h-10 p-0 font-normal leading-6 rounded-lg border border-[#e0e0e0] hover:border-[#01959F] hover:border-2"
+            onChange={function (e) {
+              dispatch(setEmail(e.currentTarget.value));
             }}
           />
+          <EmailFieldErrorIndicator {...{ email, emailValid }} />
         </div>
         <Button
-          disabled={loading.status}
+          disabled={loading.status || emailValid === false}
           variant="contained"
           onClick={function () {
-            dispatch(sendEmail());
+            if (parseEmail(email).success === false) {
+              dispatch(setEmail(email));
+
+              return;
+            }
+
+            dispatch(sendEmail(email));
           }}
           className="bg-[#FBC037] rounded-lg normal-case h-10 flex flex-row items-center"
         >

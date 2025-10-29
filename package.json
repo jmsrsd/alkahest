@@ -38,7 +38,8 @@
     "react-virtuoso": "^4.13.0",
     "react-webcam": "^6.0.0",
     "react-window": "^1.8.11",
-    "tailwindcss": "^4.1.11"
+    "tailwindcss": "^4.1.11",
+    "valibot": "^1.1.0"
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "^5.2.2",

@@ -3,6 +3,7 @@ import {
   createAsyncThunk,
   createSlice,
 } from '@reduxjs/toolkit';
+import * as v from 'valibot';
 
 import {
   type LoadingState,
@@ -12,6 +13,8 @@ import {
 
 const initialState = {
   emailUnregistered: false,
+  email: '',
+  emailValid: true,
   loading: {
     status: false,
     queue: [],
@@ -20,15 +23,26 @@ const initialState = {
 
 export type LoginState = typeof initialState;
 
-export const sendEmail = createAsyncThunk('login/post', async function (_) {
-  const response = await fetch('/api/login', {
-    method: 'POST',
-  });
+export function parseEmail(email: string) {
+  return v.safeParse(v.pipe(v.string(), v.email()), email);
+}
 
-  const result: { emailUnregistered: boolean } = await response.json();
+export const sendEmail = createAsyncThunk(
+  'login/post',
+  async function (email: string) {
+    if (parseEmail(email).success === false) {
+      return { emailUnregistered: true };
+    }
 
-  return result;
-});
+    const response = await fetch('/api/login', {
+      method: 'POST',
+    });
+
+    const result: { emailUnregistered: boolean } = await response.json();
+
+    return result;
+  },
+);
 
 export const loginSlice = createSlice({
   name: 'login',
@@ -36,6 +50,10 @@ export const loginSlice = createSlice({
   reducers: {
     setEmailUnregistered: function (state, action: PayloadAction<boolean>) {
       state.emailUnregistered = action.payload;
+    },
+    setEmail: function (state, action: PayloadAction<string>) {
+      state.email = action.payload;
+      state.emailValid = parseEmail(state.email).success;
     },
   },
   extraReducers: function (builder) {
@@ -55,6 +73,6 @@ export const loginSlice = createSlice({
   },
 });
 
-export const { setEmailUnregistered } = loginSlice.actions;
+export const { setEmailUnregistered, setEmail } = loginSlice.actions;
 
 export default loginSlice.reducer;
